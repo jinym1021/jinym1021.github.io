@@ -76,7 +76,8 @@ p, li, dd, blockquote, .lede, .p-sub { text-wrap: pretty; }
 .site-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
 .site-header .wrap { display: flex; align-items: center; gap: 28px; height: 84px; }
 .logo { display: inline-flex; margin-right: auto; }
-.logo svg { width: 38px; height: 38px; }
+:root[data-theme="light"] .logo { color-scheme: light; }
+:root[data-theme="dark"] .logo { color-scheme: dark; }
 .nav { display: flex; gap: 24px; }
 .nav a { font-weight: 500; font-size: 15px; color: var(--ink-2); transition: color .15s; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }

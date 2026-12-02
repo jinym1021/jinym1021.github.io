@@ -48,13 +48,6 @@
   document.body.prepend(header);
   document.body.append(footer, toTop);
 
-  const LOGO = `
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>
-      <rect x="2" y="2" width="36" height="36" rx="11" fill="none" stroke="url(#lg)" stroke-width="3.2"/>
-      <path d="M24 12v11.5a5 5 0 0 1-9.6 2" fill="none" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/>
-    </svg>`;
-
   let S, P, U;
 
   function renderChrome() {
@@ -67,7 +60,7 @@
     const links = nav.map(([h, k]) => `<a href="${h}" ${k === active ? 'aria-current="page"' : ""}>${U.nav[k]}</a>`).join("");
     header.innerHTML = `
       <div class="wrap">
-        <a class="logo" href="index.html" aria-label="${esc(P.name)}">${LOGO}</a>
+        <a class="logo" href="index.html" aria-label="${esc(P.name)}"><img src="assets/img/monogram.svg" width="38" height="38" alt=""></a>
         <nav class="nav">${links}</nav>
         <button class="hdr-btn" id="lang" aria-label="${U.chrome.langLabel}" lang="${lang === "ko" ? "en" : "ko"}">${U.chrome.lang}</button>
         <button class="hdr-btn" id="theme" aria-label="${U.chrome.theme}">
