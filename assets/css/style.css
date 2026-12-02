@@ -1,16 +1,18 @@
 /* ==========================================================================
    Jin Y. Moon - portfolio
-   White page, one big sentence, pastel project panels with product mocks.
+   Warm neutrals, a burgundy accent and soft project panels.
    ========================================================================== */
 
 :root {
-  --bg: #ffffff;
-  --ink: #0b0b14;
-  --ink-2: #3c3d47;
-  --muted: #6b6d78;
-  --line: #ececf1;
-  --accent: #d21f5c;
-  --accent-2: #7a3fe0;
+  --bg: #faf7f1;
+  --ink: #241f1a;
+  --ink-2: #49453b;
+  --muted: #685f54;
+  --line: #e6ded2;
+  --accent: #95283b;
+  --accent-2: #6b5840;
+  --selection-ink: #fff;
+  --photo-backing: #b9b99b;
   --grad: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
 
   /* project panel tints */
@@ -23,7 +25,7 @@
   --sky: #e6f3fb;
   --sage: #edf1e6;
 
-  --window: #ffffff;
+  --window: #fffdf9;
   --window-line: #e7e7ee;
   --skeleton: #e9e9f0;
 
@@ -38,16 +40,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e0e13; --ink: #f3f3f6; --ink-2: #c9c9d2; --muted: #9a9ba6; --line: #25252e;
-    --accent: #ff5c8f; --accent-2: #a57bff;
+    --bg: #1a1915; --ink: #f8f0e5; --ink-2: #d3c8b9; --muted: #b7ad9d; --line: #39332b;
+    --accent: #f39aa4; --accent-2: #c3a675; --selection-ink: #1a1915; --photo-backing: #66634b;
     --rose: #2a1a20; --lilac: #221f29; --periwinkle: #1c1f2e; --butter: #29261a;
     --mint: #17261e; --peach: #2a1f18; --sky: #172430; --sage: #1f2419;
     --window: #17171d; --window-line: #2a2a33; --skeleton: #2a2a33;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e0e13; --ink: #f3f3f6; --ink-2: #c9c9d2; --muted: #9a9ba6; --line: #25252e;
-  --accent: #ff5c8f; --accent-2: #a57bff;
+  --bg: #1a1915; --ink: #f8f0e5; --ink-2: #d3c8b9; --muted: #b7ad9d; --line: #39332b;
+  --accent: #f39aa4; --accent-2: #c3a675; --selection-ink: #1a1915; --photo-backing: #66634b;
   --rose: #2a1a20; --lilac: #221f29; --periwinkle: #1c1f2e; --butter: #29261a;
   --mint: #17261e; --peach: #2a1f18; --sky: #172430; --sage: #1f2419;
   --window: #17171d; --window-line: #2a2a33; --skeleton: #2a2a33;
@@ -62,7 +64,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--selection-ink); }
 .wrap { width: 100%; max-width: var(--w); margin: 0 auto; padding: 0 var(--gutter); }
 .prose a, .intro a { color: var(--accent); }
 .prose a:hover, .intro a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -117,11 +119,11 @@ p, li, dd, blockquote, .lede, .p-sub { text-wrap: pretty; }
 .sub a { color: var(--accent); }
 
 .photo-frame { position: relative; margin: 0; padding: 0 16px 16px 0; max-width: 370px; }
-.photo-frame::before { content: ""; position: absolute; inset: 0 16px 16px 0; background: var(--grad); border-radius: 4px; }
-.photo-frame img { position: relative; top: 16px; left: 16px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 2px; }
+.photo-frame::before { content: ""; position: absolute; inset: 0 16px 16px 0; background: var(--photo-backing); border-radius: 4px; }
+.photo-frame img { position: relative; top: 16px; left: 16px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center bottom; border-radius: 2px; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 48px; }
-  .hero .photo-frame { max-width: 420px; }
+  .hero .photo-frame { width: min(100%, 420px); }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .photo-frame.small { max-width: 360px; }
@@ -628,12 +630,14 @@ p, li, dd, blockquote, .lede, .p-sub { text-wrap: pretty; }
 .private-preview span { font-size: 16px; }
 .private-relock { position: sticky; top: 90px; z-index: 10; margin: 16px 24px; background: var(--bg); }
 
-/* Measured reference: desktop intro 50/60, mobile 32/41; accent #de0f66.
-   Calibre is not bundled: Figtree remains the licensed fallback. */
-:root:not([data-theme="dark"]) { --accent: #de0f66; --ink: #0a0a14; }
-.hero { padding-block: 156px 96px; }
+/* Home typography at desktop and mobile sizes. */
+.hero { padding-block: clamp(64px, 8vw, 112px) 80px; }
 .intro { max-width: 670px; font-size: 50px; line-height: 60px; font-weight: 600; letter-spacing: 0; }
 .sub { font-size: 26px; line-height: 32px; margin-top: 20px; }
+.hero-signature {
+  width: clamp(146px, 20vw, 228px); aspect-ratio: 1758 / 648; margin-top: 30px;
+  background: var(--accent); mask: url(../img/signature.png) center / contain no-repeat;
+}
 .hero-text, .hero .photo-frame { animation: intro-enter .8s ease both; }
 .hero .photo-frame { animation-delay: .12s; }
 @keyframes intro-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
