@@ -218,7 +218,6 @@ p, li, dd, blockquote, .lede, .p-sub { text-wrap: pretty; }
 .list-item .t { font-weight: 600; font-size: 20px; }
 .list-item .d { color: var(--ink-2); font-size: 17px; margin-top: 2px; }
 .list-item .when { color: var(--muted); font-size: 16px; white-space: nowrap; }
-.list-item .tf-detail { color: var(--ink); font-size: 16px; line-height: 1.75; margin: 12px 0 0; max-width: 72ch; }
 
 /* ---------------------------------------------------------- Experience */
 .job { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding: 48px 0; border-top: 1px solid var(--line); }
@@ -606,6 +605,11 @@ p, li, dd, blockquote, .lede, .p-sub { text-wrap: pretty; }
 .tf-lock .more:hover { color: var(--accent); }
 
 .tf-view { padding-bottom: 40px; }
+.tf-preview { margin-top: 8px; margin-bottom: 0; }
+.tf-preview img { display: block; width: 100%; max-width: 980px; margin: 0 auto; border-radius: 14px; border: 1px solid var(--line); }
+.tf-gate { padding-top: 24px; padding-bottom: 72px; text-align: center; }
+.tf-note { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; color: var(--ink-2); font-size: 16px; margin: 0; }
+.tf-gate .tf-lock { padding-top: 24px; }
 .tf-bar { position: sticky; top: 84px; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .tf-back { font-weight: 600; font-size: 15px; color: var(--ink-2); white-space: nowrap; }
 .tf-back:hover { color: var(--accent); }

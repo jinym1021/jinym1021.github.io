@@ -297,8 +297,12 @@
       const root = $("#tf"), w = S.writing.issues.find(i => tfNo(i) === new URLSearchParams(location.search).get("no"));
       if (!w) { location.replace("project.html?id=atechflow"); return; }
       document.title = `${w.no} ${w.title} - A.TechFlow`;
-      root.innerHTML = `<section class="page-head wrap"><p><a href="project.html?id=atechflow">← A.TechFlow</a></p><h1 class="page-title">${esc(w.title)}</h1><p class="lede">${esc(w.summary)}</p></section>`;
-      await privateGate(root, `A.TechFlow ${w.no} · ${w.title}`, async () => {
+      const ko = lang === "ko";
+      // Public preview: an image of the cover and introduction only; the rest is blurred in the image itself.
+      const preview = w.preview ? `<figure class="tf-preview wrap"><img src="${w.preview}" alt="${esc(w.detail || w.summary)}" loading="eager"/></figure>` : "";
+      const ask = `mailto:${P.email}?subject=${encodeURIComponent(`A.TechFlow ${w.no}`)}`;
+      root.innerHTML = `<section class="page-head wrap"><p><a href="project.html?id=atechflow">← A.TechFlow</a></p><p class="kicker">A.TechFlow ${esc(w.no)} · ${esc(w.date)}</p><h1 class="page-title">${esc(w.title)}</h1><p class="lede">${esc(w.summary)}</p></section>${preview}<div class="tf-gate wrap"><p class="tf-note">${LOCK} ${ko ? "여기까지 들어가며와 요약입니다. 본문 전체는 비밀번호로 보호되어 있습니다." : "This preview covers the introduction and summary. The full issue is password-protected."} <a href="${ask}">${ko ? "열람 요청하기" : "Ask me for access"}</a></p></div>`;
+      await privateGate($(".tf-gate", root), `A.TechFlow ${w.no} · ${w.title}`, async () => {
         const response = await fetch(`/api/private/techflow/${tfNo(w)}.html`, {cache:"no-store"});
         if (!response.ok) throw Error("unavailable");
         root.innerHTML = `<section class="wrap tf-view"><p><a href="project.html?id=atechflow">← A.TechFlow</a></p><h1>${esc(w.title)}</h1><div class="tf-frame"><iframe title="${esc(w.title)}" sandbox="allow-same-origin" src="/api/private/techflow/${tfNo(w)}.html"></iframe></div></section>`;
@@ -346,7 +350,7 @@
       }
       document.title = `${p.title} - ${lang === "ko" ? "문예진" : P.name}`;
       if (p.id === "atechflow") {
-        root.innerHTML = `<section class="page-head wrap"><p class="kicker">Writing · 2026.06–</p><h1 class="page-title">A.TechFlow</h1><p class="lede">${esc(S.writing.blurb)}</p></section><section class="wrap section"><div class="list">${S.writing.issues.map(w=>listItem(`<a href="techflow.html?no=${tfNo(w)}">${esc(w.no)} ${esc(w.title)}</a>`,`${esc(w.summary)}${w.detail ? `<p class="tf-detail">${esc(w.detail)}</p>` : ""}`,esc(w.date))).join("")}</div></section>`;
+        root.innerHTML = `<section class="page-head wrap"><p class="kicker">Writing · 2026.06–</p><h1 class="page-title">A.TechFlow</h1><p class="lede">${esc(S.writing.blurb)}</p></section><section class="wrap section"><div class="list">${S.writing.issues.map(w=>listItem(`<a href="techflow.html?no=${tfNo(w)}">${esc(w.no)} ${esc(w.title)}</a>`,esc(w.summary),esc(w.date))).join("")}</div></section>`;
         return;
       }
       if (p.category === "work" && !p.summary) {
