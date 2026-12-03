@@ -610,6 +610,14 @@ p, li, dd, blockquote, .lede, .p-sub { text-wrap: pretty; }
 .tf-gate { padding-top: 24px; padding-bottom: 72px; text-align: center; }
 .tf-note { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; color: var(--ink-2); font-size: 16px; margin: 0; }
 .tf-gate .tf-lock { padding-top: 24px; }
+.fx-strip img { display: block; width: 100%; max-width: 1200px; margin: 0 auto; }
+.fx-strip .fx-dark { display: none; }
+:root[data-theme="dark"] .fx-strip .fx-light { display: none; }
+:root[data-theme="dark"] .fx-strip .fx-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fx-strip .fx-light { display: none; }
+  :root:not([data-theme="light"]) .fx-strip .fx-dark { display: block; }
+}
 .tf-bar { position: sticky; top: 84px; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .tf-back { font-weight: 600; font-size: 15px; color: var(--ink-2); white-space: nowrap; }
 .tf-back:hover { color: var(--accent); }

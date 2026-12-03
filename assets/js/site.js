@@ -353,9 +353,13 @@
         return;
       }
       if (p.category === "work" && !p.summary) {
-        root.innerHTML = `<section class="page-head wrap"><p><a href="projects.html">← ${T.crumbs}</a></p><p class="kicker">${esc(p.org)} · ${esc(p.period)}</p><h1 class="page-title">${esc(p.title)}</h1><p class="muted">${esc(p.role)}</p><p class="lede">${esc(p.subtitle)}</p></section>`;
-        if (p.id !== "fabrix-poc") return;
-        privateGate(root,p.title,async () => {
+        if (p.id !== "fabrix-poc" || !p.preview) {
+          root.innerHTML = `<section class="page-head wrap"><p><a href="projects.html">← ${T.crumbs}</a></p><p class="kicker">${esc(p.org)} · ${esc(p.period)}</p><h1 class="page-title">${esc(p.title)}</h1><p class="muted">${esc(p.role)}</p><p class="lede">${esc(p.subtitle)}</p></section>`;
+          if (p.id !== "fabrix-poc") return;
+        } else {
+          root.innerHTML = lockedCase(p, T);
+        }
+        privateGate($(".tf-gate", root) || root,p.title,async () => {
           const response = await fetch(`/api/private/projects/${p.id}.json`, {cache:"no-store"});
           if (!response.ok) throw Error("unavailable");
           const detail = (await response.json())[lang];
@@ -378,6 +382,18 @@
       root.innerHTML = editorialCase(p, T, links, prev, next);
     },
   };
+
+  // Locked case study: hero and overview from public data, then a blurred image of what follows.
+  function lockedCase(p, T) {
+    const ko = lang === "ko";
+    const strip = (theme) => `<img class="fx-${theme}" src="${p.preview}-${lang}-${theme}.jpg" alt="" aria-hidden="true"/>`;
+    return `<article class="insurance-story editorial-story" style="--story-tint:var(--${p.tint});--story-soft:var(--${p.tint})">
+      <header class="story-hero"><div class="wrap"><a class="story-back" href="projects.html">← ${T.crumbs}</a><p class="story-eyebrow">${esc(p.org)}</p><h1>${esc(p.title)}</h1><p class="story-deck">${esc(p.deck || p.subtitle)}</p></div></header>
+      <div class="wrap story-overview"><div><p class="story-eyebrow">${ko ? '프로젝트 개요' : 'OVERVIEW'}</p><h2>${esc(p.deck || p.subtitle)}</h2><p>${esc(p.subtitle)}</p></div><dl class="story-facts"><div><dt>${T.role}</dt><dd>${esc(p.role)}</dd></div><div><dt>${T.period}</dt><dd>${esc(p.period)}</dd></div><div><dt>${T.context}</dt><dd>${esc(p.org)}</dd></div><div><dt>${T.links}</dt><dd><span class="muted">${T.internal}</span></dd></div></dl></div>
+      <div class="fx-strip">${strip("light")}${strip("dark")}</div>
+      <div class="tf-gate wrap"><p class="tf-note">${LOCK} ${ko ? "본문은 잠겨 있습니다." : "The full case study is locked."}</p></div>
+    </article>`;
+  }
 
   function editorialCase(p, T, links, prev, next) {
     const ko = lang === "ko";
