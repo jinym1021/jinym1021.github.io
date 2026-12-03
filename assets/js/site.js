@@ -300,8 +300,7 @@
       const ko = lang === "ko";
       // Public preview: an image of the cover and introduction only; the rest is blurred in the image itself.
       const preview = w.preview ? `<figure class="tf-preview wrap"><img src="${w.preview}" alt="${esc(w.detail || w.summary)}" loading="eager"/></figure>` : "";
-      const ask = `mailto:${P.email}?subject=${encodeURIComponent(`A.TechFlow ${w.no}`)}`;
-      root.innerHTML = `<section class="page-head wrap"><p><a href="project.html?id=atechflow">← A.TechFlow</a></p><p class="kicker">A.TechFlow ${esc(w.no)} · ${esc(w.date)}</p><h1 class="page-title">${esc(w.title)}</h1><p class="lede">${esc(w.summary)}</p></section>${preview}<div class="tf-gate wrap"><p class="tf-note">${LOCK} ${ko ? "여기까지 들어가며와 요약입니다. 본문 전체는 비밀번호로 보호되어 있습니다." : "This preview covers the introduction and summary. The full issue is password-protected."} <a href="${ask}">${ko ? "열람 요청하기" : "Ask me for access"}</a></p></div>`;
+      root.innerHTML = `<section class="page-head wrap"><p><a href="project.html?id=atechflow">← A.TechFlow</a></p><p class="kicker">A.TechFlow ${esc(w.no)} · ${esc(w.date)}</p><h1 class="page-title">${esc(w.title)}</h1><p class="lede">${esc(w.summary)}</p></section>${preview}<div class="tf-gate wrap"><p class="tf-note">${LOCK} ${ko ? "본문은 잠겨 있습니다." : "The full issue is locked."}</p></div>`;
       await privateGate($(".tf-gate", root), `A.TechFlow ${w.no} · ${w.title}`, async () => {
         const response = await fetch(`/api/private/techflow/${tfNo(w)}.html`, {cache:"no-store"});
         if (!response.ok) throw Error("unavailable");
