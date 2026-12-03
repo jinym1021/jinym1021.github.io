@@ -110,7 +110,7 @@ const en = {
       groups: [
         {
           "heading": "AI Adoption, Training & Platform Evaluation",
-          "year": "2024–2026",
+          "year": "2025–2026",
           "bullets": [
             "Led Securities user interviews, supported reusable skills and wrote onboarding guides. Shared findings across the financial affiliates.",
             "Designed and delivered AI training for four new-hire cohorts from H2 2024, averaging 32 participants and 90–120 minutes per session. Also trained administrative support staff.",
@@ -224,52 +224,215 @@ const en = {
 
   projects: [
     {
-      "id": "fabrix-poc",
-      "no": "P-01",
-      "tint": "rose",
-      "category": "work",
-      "featured": true,
-      "period": "2026",
-      "org": "Samsung Finance AI Center",
-      "title": "Enterprise AI Platform Evaluation",
-      "subtitle": "Evaluated enterprise AI tools against business needs.",
-      "role": "Platform evaluation"
+      id: "moa",
+      no: "P-13",
+      tint: "sky",
+      category: "work",
+      featured: true,
+      ongoing: true,
+      period: "2026",
+      org: "Samsung Finance AI Center",
+      title: "Moa - AX Sandbox Portal",
+      subtitle: "A self-service portal where employees upload apps and dashboards they built with AI, get them checked, and share them inside the company",
+      role: "Planning, requirements and functional specs, clickable prototype, serving and access design, AWS platform design proposal. Final AWS structure set with the backend owner; environment built by a vendor",
+      summary:
+        "Employees across the affiliates now build small apps and dashboards with AI coding tools, but have no sanctioned place to run or share them. Moa (Korean for 'gather') lets them upload a build, have it checked automatically and share it by internal link with an access scope and an expiry date, while admins can see what is running and what can be cleaned up.",
+      problem:
+        "AI-built dashboards were already in use - opened from personal PCs or passed around as HTML files - with no owner, no security check and no visibility. Each affiliate handled it differently, mostly by tolerating it quietly or blocking it outright.",
+      approach:
+        "Make uploading easier than the workaround, and put every upload through the same path: automatic checks before deploy, access scope and expiry by default, and admin views for deploy history, usage and idle apps.",
+      metrics: [],
+      stack: ["Requirements & functional specs", "Prototyping", "TypeScript", "Vite", "AWS architecture design"],
+      links: [],
+      sections: [
+        {
+          heading: "My role",
+          bullets: [
+            "Owned planning, the requirements and functional specs, the clickable prototype, the serving and access design and the AWS platform design proposal. The backend owner sets the final AWS structure and a vendor builds the environment.",
+          ],
+        },
+        {
+          heading: "What I did",
+          bullets: [
+            "Wrote the requirements and split them into a plan, a requirements definition, an architecture document and a build-scope list, with step-by-step functional specs for every flow that changes state - deploy, rollback, access requests, expiry and ownership transfer",
+            "Built a clickable prototype: a dashboard, upload with access scope and expiry, in-browser preview and editing, and admin views for deploy history, usage and access logs; demoed it to center leadership",
+            "Designed how uploaded apps are served and isolated from each other, and how access is checked on every request",
+            "Wrote the AWS platform design proposal: an architecture diagram, artifact types, the automated flow from upload to provisioning, update and reclaim on expiry, isolation, size tiers and cost estimates - including serving static pages from shared storage so only apps that run code get their own network and server",
+            "Shared how Securities and Fire employees were already building and distributing AI-made dashboards, which shaped the scope",
+          ],
+        },
+        {
+          heading: "Status",
+          bullets: [
+            "Leadership chose Microsoft's Copilot Managed Runtime for apps on the internal network; Moa continues as the pilot for the external network, with backend integration planned next",
+            "The portal's admin and monitoring design is the reference for judging what Managed Runtime's management features cover",
+          ],
+        },
+      ],
     },
     {
-      "id": "m365-adoption",
-      "no": "P-02",
-      "tint": "mint",
-      "category": "work",
-      "featured": true,
-      "period": "2026",
-      "org": "Samsung Finance AI Center",
-      "title": "M365 Copilot Pilot",
-      "subtitle": "Led Securities user interviews, supported reusable skills and wrote onboarding guides. Shared findings across the financial affiliates.",
-      "role": "Pilot and adoption support"
+      id: "fabrix-poc",
+      no: "P-01",
+      tint: "rose",
+      category: "work",
+      featured: true,
+      period: "2026",
+      org: "Samsung Finance AI Center",
+      title: "FabriX 1.7.1 Hands-on Evaluation",
+      subtitle: "Tested FabriX 1.7.1, Samsung SDS's enterprise generative AI platform, on the financial internal network and compared its capabilities with GenOS.",
+      role: "Hands-on testing and GenOS comparison",
     },
     {
-      "id": "skill-hub",
-      "no": "P-04",
-      "tint": "lilac",
-      "category": "work",
-      "featured": true,
-      "period": "2026",
-      "org": "Samsung Finance AI Center",
-      "title": "Agent Skill Hub",
-      "subtitle": "Led development of a shared skill hub, defined selection and validation criteria, and handed it over to the team responsible for platform operations.",
-      "role": "Project lead"
+      id: "m365-adoption",
+      no: "P-02",
+      tint: "mint",
+      category: "work",
+      featured: true,
+      visual: "image",
+      period: "2026",
+      org: "Samsung Finance AI Center",
+      title: "M365 Copilot Pilot",
+      subtitle: "Securities user research, a skill-sharing workflow and Work IQ onboarding guides for a four-affiliate pilot",
+      role: "Securities interviews, feature tests, skill workflow and Work IQ guides",
+      summary:
+        "Samsung Life, Fire, Card and Securities piloted Microsoft 365 Copilot together. I ran the user research for Securities, set up a way to share reusable Copilot skills inside the existing M365 environment, and wrote onboarding guides for Work IQ - the layer that lets Copilot find employees' documents and context.",
+      problem:
+        "Rolling Copilot out across financial companies meant more than checking features. Document policies, security rules and everyday work habits all affected whether it was useful. The most common complaint was simple: Copilot could not find documents people had just saved.",
+      approach:
+        "Combine interviews with hands-on tests, then turn what we learned into guides people could follow without admin rights. For the missing-document problem, I built test cases on a pilot tenant to see when and why new files became searchable.",
+      image: { src: "assets/img/workiq-setup-guide.jpg", alt: "Work IQ setup guide: four steps with a progress checklist" },
+      galleryTitle: "Key output: Work IQ onboarding guide",
+      galleryNote: "Pages from the guides I wrote during the pilot (in Korean). Screenshots of the tenant itself are left out.",
+      gallery: [
+        { src: "assets/img/workiq-setup-guide.jpg", caption: "Setup guide - four steps and a progress checklist" },
+        { src: "assets/img/workiq-setup-step.jpg", caption: "Each item: how long it takes to apply, how to do it, how to check it worked" },
+        { src: "assets/img/workiq-architecture.jpg", caption: "Concept guide - how Work IQ is layered" },
+        { src: "assets/img/workiq-lead-times.jpg", caption: "Reference - how long each kind of change takes to show up" },
+        { src: "assets/img/workiq-poc-results.jpg", caption: "Reference - the test results behind the guide" },
+      ],
+      metrics: [
+        { value: "4", label: "affiliates in the pilot" },
+        { value: "3", label: "Work IQ guides: concept, setup, reference" },
+        { value: "~30 min", label: "first-time setup, no admin rights needed" },
+      ],
+      stack: ["M365 Copilot", "Work IQ", "SharePoint", "OneDrive", "OneNote"],
+      links: [],
+      sections: [
+        {
+          heading: "My role",
+          bullets: [
+            "Owned the Securities user interviews, feature tests, the skill-sharing workflow and the Work IQ guides. A colleague ran the cross-affiliate council where findings were shared.",
+          ],
+        },
+        {
+          heading: "What I did",
+          bullets: [
+            "Interviewed Securities employees about use cases, document import/export policies, performance and operating needs",
+            "Adapted a skill-creation template for internal use and set up a flow to store skills in SharePoint and reuse them by @-mentioning the file in Copilot chat",
+            "Tested when new or edited files became searchable, and in a constructed case found that missing effective dates let answers mix document revisions",
+            "Turned the results into three guides: what Work IQ is, how to set it up, and how long each kind of change takes to appear",
+          ],
+        },
+        {
+          heading: "Outcome",
+          bullets: [
+            "Interview findings, skill guidance and the Work IQ guides were shared with all four affiliates through the council",
+            "Test results describe one pilot tenant over a fixed period, not official Microsoft timings",
+          ],
+        },
+      ],
     },
     {
-      "id": "agent-architecture-poc",
-      "no": "P-05",
-      "tint": "periwinkle",
-      "category": "work",
-      "featured": true,
-      "period": "2026",
-      "org": "Samsung Finance AI Center",
-      "title": "RAG Platform Evaluation",
-      "subtitle": "Co-led the PoC and owned RAG prototyping and evaluation. Presented findings and a recommendation to executive leadership to inform platform selection.",
-      "role": "PoC co-lead"
+      id: "skill-hub",
+      no: "P-04",
+      tint: "lilac",
+      category: "work",
+      featured: true,
+      visual: "image",
+      period: "2026",
+      org: "Samsung Finance AI Center",
+      title: "Agent Skill Hub",
+      subtitle: "A vetted library of AI agent skills, with an automated security and quality check before anything is shared",
+      role: "Project lead - selection criteria, catalog, validation service, web UI and CI; recommender built by a colleague",
+      summary:
+        "Agent skills are instruction packages (SKILL.md) that coding agents such as Claude Code load to do a task. I proposed and built a shared hub for the team: pick useful public skills, check them for security and quality, improve the ones that fall short, and let people install them in one step.",
+      problem:
+        "Hundreds of public skills were available, but using them without review risked prompt injection, data leaks and uneven quality. The team needed shared criteria and a tool to apply them before a skill reached anyone's machine.",
+      approach:
+        "Define selection criteria first, then build a validation service that runs the same checks on every submission, upgrades failing skills instead of discarding them, and publishes approved skills through the team's GitLab.",
+      image: { src: "assets/img/skillhub-browse.jpg", alt: "Skill library with category filters" },
+      galleryNote: "Captured from a local offline build of the web UI; the AI-review stage is not shown.",
+      gallery: [
+        { src: "assets/img/skillhub-browse.jpg", caption: "Skill library - the active catalog by category" },
+        { src: "assets/img/skillhub-detail.jpg", caption: "Skill detail - version, validation status and the skill itself" },
+        { src: "assets/img/skillhub-validate.jpg", caption: "Upload & validate - static security analysis and a quality score on a weak sample skill" },
+      ],
+      metrics: [
+        { value: "~40", label: "skills shortlisted from about 700 public ones" },
+        { value: "3", label: "validation stages: security, quality score, AI review" },
+        { value: "Over half", label: "of submissions passed, including after auto-upgrade" },
+      ],
+      stack: ["FastMCP", "FastAPI", "React", "GitLab API", "Claude Code plugins", "Docker Compose"],
+      links: [],
+      sections: [
+        {
+          heading: "What I did",
+          bullets: [
+            "Scored public skills on job relevance, finance fit, security, source credibility and overlap, then reviewed the shortlist by hand",
+            "Built an MCP validation server: static security analysis, a 100-point quality score and an AI review by several models, run in parallel",
+            "Skills that failed were upgraded automatically and checked again rather than dropped",
+            "Approved skills open a GitLab merge request and are published as Claude Code plugins by CI, so people install them in one command",
+          ],
+        },
+        {
+          heading: "Outcome",
+          bullets: [
+            "Handed the hub and its review process to the team that runs the platform",
+            "User feedback has not been collected yet, so productivity impact is not measured",
+          ],
+        },
+      ],
+    },
+    {
+      id: "agent-architecture-poc",
+      no: "P-05",
+      tint: "periwinkle",
+      category: "work",
+      featured: true,
+      period: "2026",
+      org: "Samsung Finance AI Center",
+      title: "Cloud Agent Architecture PoC",
+      subtitle: "Where to run RAG agents once the data lives on Databricks: Databricks vs. Azure AI Foundry",
+      role: "PoC co-lead - RAG prototypes, evaluation data and code, final report",
+      summary:
+        "The group had already chosen AWS Databricks as its data platform. The open question was where AI agents should run on top of it. I built the same RAG agent on Databricks and on Azure AI Foundry, evaluated both on one test set, and presented the trade-offs to executives.",
+      problem:
+        "Running agents in Azure AI Foundry while the data stays in AWS Databricks might work technically, but it could double storage, add cross-cloud costs and split operations across two clouds. Leadership needed evidence, not vendor claims, within a short PoC window.",
+      approach:
+        "Keep the conditions fixed - same documents, same questions, same metrics - and compare three designs: Databricks only, Foundry only with shared data, and Foundry calling agents hosted in Databricks.",
+      metrics: [
+        { value: "3", label: "architectures reviewed" },
+        { value: "2", label: "RAG agents built and evaluated on one test set" },
+      ],
+      stack: ["Databricks", "Mosaic AI Agent Framework", "Azure AI Foundry", "Azure AI Search", "GPT-4.1"],
+      links: [],
+      sections: [
+        {
+          heading: "What I did",
+          bullets: [
+            "Built RAG agents on Databricks and on Azure AI Foundry and compared retrieval and answer quality on a golden dataset from Korea Life Insurance Association data and case law",
+            "Compared setup effort, tracing, evaluation, cost monitoring and access control",
+            "The cross-platform design could not be connected because of authentication, so I assessed it as a cost, latency and operations risk analysis",
+          ],
+        },
+        {
+          heading: "Outcome",
+          bullets: [
+            "Connecting Foundry agents to Databricks data was feasible, but required embeddings and indexes in both clouds, cross-cloud data transfer and a resync pipeline",
+            "The final report separated technical feasibility from the cost and operational burden of adopting it, and informed the platform decision",
+          ],
+        },
+      ],
     },
     {
       id: "ask-insurance",
@@ -474,37 +637,110 @@ const en = {
       ],
     },
     {
-      "id": "llm-training-evaluation",
-      "no": "P-10",
-      "tint": "peach",
-      "category": "work",
-      "period": "2025",
-      "org": "Samsung Finance AI Center",
-      "title": "Financial LLM Data and Evaluation",
-      "subtitle": "Owned data sourcing and acceptance, defined document quality standards, and built and ran financial knowledge evaluations.",
-      "role": "Data owner and evaluation engineer"
+      id: "llm-training-evaluation",
+      no: "P-10",
+      tint: "peach",
+      category: "work",
+      period: "2025",
+      org: "Samsung Finance AI Center",
+      title: "Financial LLM Data and Evaluation",
+      subtitle: "Training data that covers real financial work, and an evaluation that tests it",
+      role: "Owner of data sourcing and acceptance; designed, built and ran the evaluation",
+      summary:
+        "For a finance-specialised LLM, I owned the training data from planning to final acceptance and rebuilt the evaluation so scores showed what the model knew about the four affiliates' actual work.",
+      problem:
+        "A large corpus did not guarantee coverage of life insurance, general insurance, card and securities work, and generic finance benchmarks could not show which business knowledge the model had.",
+      approach:
+        "Start from how the affiliates are organised, choose sources that cover each line of work, set quality rules that keep tables and explanations intact, and test the model area by area.",
+      metrics: [
+        { value: "500+", label: "finance books in the final delivery" },
+        { value: "4", label: "affiliates' work mapped to sources" },
+        { value: "10+", label: "evaluation areas" },
+      ],
+      stack: ["Python", "Data curation", "Quality assurance", "LLM evaluation"],
+      links: [],
+      sections: [
+        {
+          heading: "My role",
+          bullets: [
+            "Sole owner of volume planning, book selection, quality rules, vendor coordination and final acceptance. An external vendor processed the books; a separate team trained the model.",
+          ],
+        },
+        {
+          heading: "What I did",
+          bullets: [
+            "Mapped the affiliates' shared and sector-specific work - compliance, asset management, risk, insurance contracts, claims - to book selection, and filled coverage gaps",
+            "Set processing rules for tables, formulas and images with the vendor; found cases where tables were flattened into images or explanations lost their context, and had them fixed and re-inspected",
+            "Redesigned the evaluation into areas from economics and accounting to claims handling, wrote the evaluation code and compared the model before and after training and against external models",
+          ],
+        },
+        {
+          heading: "Outcome",
+          bullets: [
+            "Delivered the accepted corpus, selection and quality specifications, an evaluation framework and its code",
+          ],
+        },
+      ],
     },
     {
-      "id": "llm-qa-service",
-      "no": "P-11",
-      "tint": "sky",
-      "category": "work",
-      "period": "2024",
-      "org": "Samsung Securities",
-      "title": "Internal LLM QA Service",
-      "subtitle": "Co-built and operated a RAG service that helped employees find answers in internal documents.",
-      "role": "Development and operations"
+      id: "llm-qa-service",
+      no: "P-11",
+      tint: "sky",
+      category: "work",
+      period: "2024",
+      org: "Samsung Securities",
+      title: "Internal LLM QA Service",
+      subtitle: "A RAG chatbot over internal regulations, manuals and benefits documents",
+      role: "Co-built and operated",
+      summary:
+        "An in-house question-answering service that let Samsung Securities employees ask about internal rules and manuals in plain language, with translation and summarisation built in.",
+      problem: "Answers employees needed were buried in long regulations, manuals and benefits documents.",
+      approach: "Retrieval-augmented generation over those documents, plus Korean-English translation and document summaries.",
+      metrics: [
+        { value: "130+", label: "users" },
+        { value: "300+", label: "requests per day" },
+      ],
+      stack: ["LLM", "RAG", "Python"],
+      links: [],
+      sections: [
+        {
+          heading: "What I did",
+          bullets: [
+            "Co-built the service and operated it for employees",
+            "Covered RAG over regulations, manuals and benefits documents, plus translation and summarisation",
+          ],
+        },
+      ],
     },
     {
-      "id": "data-platform",
-      "no": "P-12",
-      "tint": "sage",
-      "category": "work",
-      "period": "2023 – 2024",
-      "org": "Samsung Securities",
-      "title": "Data Platform Operations",
-      "subtitle": "Operated data pipelines, tuned query performance and validated a real-time service for production.",
-      "role": "Data engineer"
+      id: "data-platform",
+      no: "P-12",
+      tint: "sage",
+      category: "work",
+      period: "2023 – 2024",
+      org: "Samsung Securities",
+      title: "Data Platform Operations",
+      subtitle: "The pipelines and analytics platforms behind Samsung Securities' internal data",
+      role: "Data engineer",
+      summary:
+        "Ran the batch pipelines and analytics platforms that analysts and an internal LLM service depended on, and checked a real-time service before it went live.",
+      problem: "Analysts and services needed data to arrive on time and queries to stay fast.",
+      approach: "Own the pipelines day to day, tune the slowest queries, and keep analysis environments consistent.",
+      metrics: [{ value: "10→42%", label: "stemmer accuracy after a finance dictionary (intern project)" }],
+      stack: ["Hadoop", "Hive", "Impala", "Kafka", "NiFi", "Cloudera CDSW", "Docker"],
+      links: [],
+      sections: [
+        {
+          heading: "What I did",
+          bullets: [
+            "Operated DW-to-Hadoop batch pipelines with daily monitoring",
+            "Tuned Hive/Impala partitioning to speed up queries and cut resource use",
+            "Managed Cloudera CDSW, NiFi and Kafka, and standardised analysis environments with Docker images",
+            "Ran production validation for a real-time top-traded stocks ranking service",
+            "As an intern, automated DB anomaly reports and built a finance word dictionary for the stemmer",
+          ],
+        },
+      ],
     },
   ],
 };
@@ -539,14 +775,14 @@ en.ui = {
   },
   home: {
     intro: "I’m Jin, an AI Engineer at <a href=\"experience.html\">Samsung Finance AI Center.</a> I turn financial workflows into data, AI systems and evaluations.",
-    sub: "Co-leading AI platform PoCs · On secondment from <a href=\"experience.html\">Samsung Securities</a>",
+    sub: "Building and evaluating AI platforms for four financial affiliates · On secondment from <a href=\"experience.html\">Samsung Securities</a>",
     photoAlt: "Portrait of Jin Y. Moon",
     workTitle: "Selected work",
     readCase: "Read case study",
     allProjects: "See all projects",
     alsoTitle: "Writing, teaching & community",
     alsoLede: "Things I do besides building.",
-    now: "Now", nowV: "AI Engineer &amp; PoC co-lead, Samsung Finance AI Center",
+    now: "Now", nowV: "AI Engineer, Samsung Finance AI Center",
   },
   about: {
     eyebrow: "About",
@@ -558,7 +794,7 @@ en.ui = {
     photoAlt: "Portrait of Jin Y. Moon",
     caption: "Jin Y. Moon · 문예진 · Seoul",
     how: "How I work", howH: "Three things I keep coming back to.",
-    skills: "Skills", skillsH: "Tools I use in production, not just in tutorials.",
+    skills: "Skills", skillsH: "Tools I work with, from production to side projects.",
     education: "Education",
     certifications: "Certifications",
     leadership: "Leadership",
@@ -686,7 +922,7 @@ const ko = {
       groups: [
         {
           "heading": "AI 도입·교육 및 플랫폼 평가",
-          "year": "2024–2026",
+          "year": "2025–2026",
           "bullets": [
             "증권 사용자 인터뷰를 주도하고, 스킬 재사용을 지원하며 온보딩 가이드를 작성했습니다. 검토 결과를 금융 관계사에 공유했습니다.",
             "2024년 하반기부터 신입사원 4개 기수의 AI 교육을 설계하고 진행했습니다. 기수당 평균 32명이 참여했고, 회당 90–120분 진행했습니다. 사무지원직도 별도로 교육했습니다.",
@@ -776,28 +1012,163 @@ const ko = {
 
   projects: [
     {
-      "title": "기업용 AI 플랫폼 검토",
-      "subtitle": "업무 요구사항에 맞춰 기업용 AI 도구의 활용 가능성을 검토했습니다.",
-      "role": "플랫폼 검증",
-      "org": "삼성금융 AI센터"
+      title: "모아 - AX 샌드박스 포털",
+      subtitle: "AI로 만든 앱·대시보드를 올리면 자동으로 검사하고 사내 링크로 공유하는 셀프 배포 포털",
+      role: "기획, 요구사항·기능명세, 클릭 가능한 시제품, 서빙·접근 제어 설계, AWS 플랫폼 구성안 (최종 AWS 구조는 백엔드 담당과 확정, 환경 구축은 업체)",
+      org: "삼성금융 AI센터",
+      summary:
+        "관계사 임직원들이 AI 코딩 도구로 작은 앱과 대시보드를 직접 만들기 시작했지만, 공식적으로 올리고 공유할 곳이 없었습니다. 모아는 만든 결과물을 올리면 자동으로 검사하고, 공개 범위와 사용 기간을 정해 사내 링크로 공유하게 해 줍니다. 관리자는 무엇이 돌고 있고 무엇을 정리해야 하는지 볼 수 있습니다.",
+      problem:
+        "AI로 만든 대시보드가 이미 개인 PC에서 열리거나 HTML 파일로 돌고 있었지만, 관리 주체도 보안 점검도 없고 현황도 보이지 않았습니다. 관계사마다 대응이 달랐고 대부분 묵인하거나 아예 막는 상태였습니다.",
+      approach:
+        "우회하는 것보다 올리는 게 더 쉽게 만들고, 모든 업로드가 같은 경로를 거치게 했습니다. 배포 전 자동 검사, 기본으로 적용되는 공개 범위와 사용 기간, 배포 이력·사용 현황·미사용 앱을 보는 관리자 화면입니다.",
+      stack: ["요구사항·기능명세", "프로토타이핑", "TypeScript", "Vite", "AWS 아키텍처 설계"],
+      sections: [
+        {
+          heading: "내 역할",
+          bullets: [
+            "기획, 요구사항·기능명세, 클릭 가능한 시제품, 서빙·접근 제어 설계, AWS 플랫폼 구성안을 맡았습니다. 최종 AWS 구조는 백엔드 담당이 정하고 환경 구축은 업체가 합니다.",
+          ],
+        },
+        {
+          heading: "한 일",
+          bullets: [
+            "요구사항을 작성하고 기획서·요구사항 정의서·아키텍처 설계서·구축 범위표로 나눈 뒤, 배포·되돌리기·열람 요청·사용기간 만료·소유권 이전처럼 상태가 바뀌는 흐름마다 단계별 기능명세 작성",
+            "대시보드, 공개 범위·사용 기간을 정하는 업로드, 화면 안 미리보기·수정, 배포 이력·사용 현황·접근 로그를 보는 관리자 화면까지 클릭 가능한 시제품을 만들어 센터장에게 시연",
+            "올린 앱을 서로 격리해 서빙하는 구조와, 요청마다 접근 권한을 확인하는 방식 설계",
+            "AWS 플랫폼 구성안 작성: 구성도, 아티팩트 유형 분류, 업로드부터 자원 할당·수정 배포·만료 회수까지의 자동화 흐름, 격리, 사양 등급, 비용 추정. 정적 페이지는 공용 저장소에서 서빙하고 코드를 실행하는 앱만 별도 네트워크·서버를 받도록 보완안 제시",
+            "증권·화재 임직원이 AI로 대시보드를 만들어 배포하는 실태를 공유해 기능 범위에 반영",
+          ],
+        },
+        {
+          heading: "현황",
+          bullets: [
+            "내부망 앱은 Microsoft Copilot Managed Runtime을 쓰기로 했고, 모아는 외부망 파일럿으로 이어가며 다음 단계로 백엔드 연동 예정",
+            "포털의 관리·모니터링 설계를 Managed Runtime 관리 기능이 어디까지 되는지 판단하는 기준으로 활용",
+          ],
+        },
+      ],
     },
     {
-      "title": "M365 Copilot 도입 파일럿",
-      "subtitle": "증권 사용자 인터뷰를 주도하고, 스킬 재사용을 지원하며 온보딩 가이드를 작성했습니다. 검토 결과를 금융 관계사에 공유했습니다.",
-      "role": "파일럿 및 도입 지원",
-      "org": "삼성금융 AI센터"
+      title: "FabriX 1.7.1 실사용 검증",
+      subtitle: "금융 내부망에서 삼성SDS의 기업용 생성형 AI 플랫폼 FabriX 1.7.1을 직접 테스트하고 GenOS와 기능 범위를 비교했습니다.",
+      role: "실사용 테스트 및 GenOS 비교",
+      org: "삼성금융 AI센터",
     },
     {
-      "title": "에이전트 스킬 허브",
-      "subtitle": "공용 스킬 허브 구축을 주도하고 선정·검증 기준을 마련한 뒤, 플랫폼 운영 담당 팀에 인계했습니다.",
-      "role": "구축 리드",
-      "org": "삼성금융 AI센터"
+      title: "M365 Copilot 도입 파일럿",
+      subtitle: "금융 4사 공동 파일럿에서 증권 사용자 조사, 스킬 공유 방식, Work IQ 온보딩 가이드 담당",
+      role: "증권 사용자 인터뷰, 기능 테스트, 스킬 공유 방식, Work IQ 가이드",
+      org: "삼성금융 AI센터",
+      summary:
+        "삼성생명·화재·카드·증권이 함께 Microsoft 365 Copilot을 시범 도입했습니다. 저는 증권 사용자 조사를 맡고, 기존 M365 환경 안에서 Copilot 스킬을 공유·재사용하는 방식을 만들고, Copilot이 사내 문서와 업무 맥락을 찾는 계층인 Work IQ의 온보딩 가이드를 썼습니다.",
+      problem:
+        "금융사에 Copilot을 들이려면 기능 확인만으로는 부족했습니다. 문서 반출입 정책, 보안 규정, 일하는 방식이 모두 실제 활용도에 영향을 줬습니다. 가장 많이 나온 불만은 \"방금 저장한 문서를 Copilot이 못 찾는다\"였습니다.",
+      approach:
+        "인터뷰와 직접 테스트를 함께 진행하고, 결과를 관리자 권한 없이 따라 할 수 있는 가이드로 정리했습니다. 문서 누락 문제는 파일럿 테넌트에서 테스트 케이스를 만들어 새 파일이 언제, 왜 검색되는지 확인했습니다.",
+      image: { alt: "Work IQ 설정 가이드: 4단계와 진행 체크리스트" },
+      galleryTitle: "주요 산출물: Work IQ 온보딩 가이드",
+      galleryNote: "파일럿 중 작성한 가이드의 일부입니다. 테넌트 화면 캡처는 넣지 않았습니다.",
+      gallery: [
+        { caption: "설정 가이드 - 4단계와 진행 체크리스트" },
+        { caption: "항목마다 반영 시간, 하는 방법, 확인 방법을 함께 안내" },
+        { caption: "개념 가이드 - Work IQ의 계층 구조" },
+        { caption: "참고 자료 - 변경 유형별 반영 시간" },
+        { caption: "참고 자료 - 가이드의 근거가 된 테스트 결과" },
+      ],
+      metrics: [{ label: "파일럿 참여 관계사" }, { label: "Work IQ 가이드: 개념·설정·참고" }, { value: "약 30분", label: "관리자 권한 없이 초기 설정" }],
+      sections: [
+        {
+          heading: "내 역할",
+          bullets: [
+            "증권 사용자 인터뷰, 기능 테스트, 스킬 공유 방식, Work IQ 가이드를 맡았습니다. 결과를 공유한 관계사 협의체 운영은 동료가 맡았습니다.",
+          ],
+        },
+        {
+          heading: "한 일",
+          bullets: [
+            "증권 임직원을 인터뷰해 활용 사례, 문서 반출입 정책, 성능, 운영 요구사항 정리",
+            "스킬 생성 템플릿을 사내용으로 고치고, 스킬을 SharePoint에 저장해 Copilot 채팅에서 @멘션으로 불러 쓰는 흐름 구성",
+            "새로 만들거나 고친 파일이 검색되기까지의 시점을 테스트하고, 직접 만든 사례에서 시행일 정보가 없으면 답변이 여러 개정본을 섞는다는 점 확인",
+            "결과를 Work IQ 개념, 설정 방법, 변경 유형별 반영 시간의 세 가지 가이드로 정리",
+          ],
+        },
+        {
+          heading: "결과",
+          bullets: [
+            "인터뷰 결과, 스킬 활용 자료, Work IQ 가이드를 협의체를 통해 4개 관계사에 공유",
+            "테스트 결과는 특정 파일럿 테넌트와 기간에서 관찰한 것이며 Microsoft 공식 반영 시간이 아님",
+          ],
+        },
+      ],
     },
     {
-      "title": "RAG 플랫폼 평가",
-      "subtitle": "PoC를 공동으로 이끌며 RAG 프로토타입 구현과 평가를 맡았습니다. 경영진에게 결과와 권고안을 발표해 플랫폼 선택을 지원했습니다.",
-      "role": "PoC 공동 리드",
-      "org": "삼성금융 AI센터"
+      title: "에이전트 스킬 허브",
+      subtitle: "AI 에이전트 스킬을 골라 보안·품질 검증을 거친 뒤 팀에 공유하는 저장소와 검증 서비스",
+      role: "구축 리드 - 선정 기준, 카탈로그, 검증 서비스, 웹 UI, CI (추천 기능은 동료 구현)",
+      org: "삼성금융 AI센터",
+      summary:
+        "에이전트 스킬은 Claude Code 같은 코딩 에이전트가 특정 작업을 할 때 불러오는 작업 지침 패키지(SKILL.md)입니다. 쓸 만한 공개 스킬을 고르고, 보안·품질을 검사하고, 부족한 스킬은 보완해서, 한 번에 설치할 수 있게 하는 팀 공용 허브를 제안하고 만들었습니다.",
+      problem:
+        "공개 스킬은 수백 개였지만 검토 없이 쓰면 프롬프트 인젝션, 데이터 유출, 품질 편차 위험이 있었습니다. 누군가의 PC에 설치되기 전에 적용할 공통 기준과 도구가 필요했습니다.",
+      approach:
+        "선정 기준을 먼저 정하고, 모든 제출본에 같은 검사를 돌리는 검증 서비스를 만들었습니다. 통과하지 못한 스킬은 버리지 않고 보완했고, 승인된 스킬은 팀 GitLab을 통해 배포했습니다.",
+      image: { alt: "분류 필터가 있는 스킬 라이브러리 화면" },
+      galleryNote: "로컬 오프라인 빌드의 웹 UI를 캡처했습니다. AI 리뷰 단계 화면은 제외했습니다.",
+      gallery: [
+        { caption: "스킬 라이브러리 - 분류별 운영 중인 스킬" },
+        { caption: "스킬 상세 - 버전, 검증 상태, 스킬 본문" },
+        { caption: "업로드·검증 - 품질이 낮은 샘플 스킬의 정적 보안 분석과 품질 점수" },
+      ],
+      metrics: [{ value: "40여 개", label: "공개 스킬 약 700개 중 선별" }, { label: "검증 단계: 보안 분석·품질 점수·AI 리뷰" }, { value: "절반 이상", label: "자동 보완 포함 검증 통과" }],
+      sections: [
+        {
+          heading: "한 일",
+          bullets: [
+            "업무 관련성, 금융 적합성, 보안, 출처 신뢰도, 중복 여부로 공개 스킬에 점수를 매기고 후보는 직접 검토",
+            "정적 보안 분석, 100점 품질 점수, 여러 모델의 AI 리뷰를 병렬로 돌리는 MCP 검증 서버 구현",
+            "통과하지 못한 스킬은 자동으로 보완한 뒤 다시 검증",
+            "승인된 스킬은 GitLab MR로 제출되고 CI가 Claude Code 플러그인으로 배포해 명령 한 줄로 설치",
+          ],
+        },
+        {
+          heading: "결과",
+          bullets: [
+            "허브와 검토 절차를 플랫폼 운영 담당 팀에 인계",
+            "사용자 피드백은 아직 수집하지 않아 생산성 효과는 측정하지 않음",
+          ],
+        },
+      ],
+    },
+    {
+      title: "클라우드 에이전트 아키텍처 PoC",
+      subtitle: "데이터가 Databricks에 있을 때 RAG 에이전트를 어디서 돌릴까: Databricks vs. Azure AI Foundry",
+      role: "PoC 공동 리드 - RAG 프로토타입, 평가 데이터·코드, 최종 보고서",
+      org: "삼성금융 AI센터",
+      summary:
+        "그룹 데이터 플랫폼은 AWS Databricks로 정해져 있었고, 남은 질문은 그 위에서 AI 에이전트를 어디서 돌릴지였습니다. 같은 RAG 에이전트를 Databricks와 Azure AI Foundry에 각각 만들어 같은 평가 데이터로 비교하고, 장단점을 경영진에게 보고했습니다.",
+      problem:
+        "데이터는 AWS Databricks에 두고 에이전트만 Azure AI Foundry에서 돌리는 구성은 기술적으로는 가능해 보였지만, 저장 이중화, 클라우드 간 비용, 두 클라우드에 나뉜 운영이 문제가 될 수 있었습니다. 짧은 PoC 기간 안에 벤더 설명이 아닌 근거가 필요했습니다.",
+      approach:
+        "같은 문서, 같은 질문, 같은 지표로 조건을 고정하고 세 가지 구성을 비교했습니다: Databricks 단독, 데이터를 공유받는 Foundry 단독, Foundry가 Databricks의 에이전트를 호출하는 구성.",
+      metrics: [{ label: "검토한 아키텍처" }, { label: "같은 평가 데이터로 구현·평가한 RAG 에이전트" }],
+      sections: [
+        {
+          heading: "한 일",
+          bullets: [
+            "Databricks와 Azure AI Foundry에 RAG 에이전트를 만들고, 생명보험협회 자료와 판례로 만든 골든 데이터셋으로 검색·답변 품질 비교",
+            "구축 난이도, 추적, 평가, 비용 모니터링, 접근 통제도 함께 비교",
+            "플랫폼 간 호출 구성은 인증 문제로 실연결하지 못해 비용·지연·운영 리스크 분석으로 평가",
+          ],
+        },
+        {
+          heading: "결과",
+          bullets: [
+            "Foundry 에이전트에서 Databricks 데이터 연결은 가능하지만, 두 클라우드에 임베딩·인덱스를 따로 두고 클라우드 간 전송과 재동기화 파이프라인이 필요하다는 점 확인",
+            "최종 보고서에서 기술적 가능성과 실제 도입 시 비용·운영 부담을 구분해 플랫폼 결정에 반영",
+          ],
+        },
+      ],
     },
     {
       title: "물어보험 (Ask-Insurance)",
@@ -961,22 +1332,80 @@ const ko = {
       ],
     },
     {
-      "title": "금융 LLM 데이터 및 평가",
-      "subtitle": "데이터 수급과 인수를 전담하고 문서 품질 기준을 마련했으며, 금융 지식 평가를 설계·구현하고 수행했습니다.",
-      "role": "데이터 수급·검수 및 평가 담당",
-      "org": "삼성금융 AI센터"
+      title: "금융 LLM 학습·평가 데이터",
+      subtitle: "실제 금융 업무를 덮는 학습 데이터, 그리고 그걸 확인하는 평가",
+      role: "데이터 수급·검수 전담, 평가 설계·구현·수행",
+      org: "삼성금융 AI센터",
+      summary:
+        "금융 특화 LLM의 학습 데이터를 계획부터 최종 인수까지 맡고, 모델이 4개 관계사의 실제 업무 지식을 얼마나 아는지 보이도록 평가를 다시 설계했습니다.",
+      problem:
+        "데이터 양이 많다고 생명·화재·카드·증권 업무를 덮는다는 보장은 없었고, 일반 금융 벤치마크 점수로는 모델이 어떤 업무 지식을 갖췄는지 알 수 없었습니다.",
+      approach:
+        "관계사 조직과 업무에서 출발해 업무별로 자료를 고르고, 표와 해설이 깨지지 않도록 품질 기준을 정하고, 영역별로 모델을 평가했습니다.",
+      metrics: [{ value: "500권 이상", label: "최종 납품 금융 도서" }, { label: "업무를 분석해 자료에 연결한 관계사" }, { value: "10개 이상", label: "평가 영역" }],
+      sections: [
+        {
+          heading: "내 역할",
+          bullets: [
+            "목표량 산정, 도서 선정, 품질 기준, 업체 조율, 최종 인수를 혼자 맡았습니다. 도서 가공은 외부 업체가, 모델 학습은 별도 팀이 했습니다.",
+          ],
+        },
+        {
+          heading: "한 일",
+          bullets: [
+            "관계사 공통·업권별 업무(컴플라이언스, 자산운용, 리스크, 보험계약, 보상)를 도서 선정에 연결하고 빠진 영역은 추가 수급",
+            "표·수식·이미지 처리 기준을 업체와 정하고, 표가 이미지로 처리되거나 해설이 맥락을 잃은 사례를 찾아 수정·재검수",
+            "경제·회계부터 보상까지 영역별 평가로 재설계하고 평가 코드를 구현해 학습 전후, 외부 모델과 비교",
+          ],
+        },
+        {
+          heading: "결과",
+          bullets: [
+            "인수 완료한 학습 데이터, 선정·품질 기준서, 평가 체계와 평가 코드",
+          ],
+        },
+      ],
     },
     {
-      "title": "사내 LLM QA 서비스",
-      "subtitle": "임직원이 사내 문서에서 답을 찾을 수 있도록 RAG 서비스를 공동 구축하고 운영했습니다.",
-      "role": "공동 구축 및 운영",
-      "org": "삼성증권"
+      title: "사내 LLM QA 서비스",
+      subtitle: "사내 규정·매뉴얼·복지 문서를 대상으로 한 RAG 챗봇",
+      role: "공동 구축·운영",
+      org: "삼성증권",
+      summary: "삼성증권 임직원이 사내 규정과 매뉴얼을 일상어로 물어볼 수 있는 사내 질의응답 서비스로, 번역·요약 기능도 함께 제공했습니다.",
+      problem: "필요한 답이 긴 규정, 매뉴얼, 복지 문서 안에 묻혀 있었습니다.",
+      approach: "해당 문서를 대상으로 한 RAG와 한영 번역, 문서 요약.",
+      metrics: [{ label: "사용자" }, { label: "일 요청 건수" }],
+      sections: [
+        {
+          heading: "한 일",
+          bullets: [
+            "서비스를 공동 구축하고 임직원 대상으로 운영",
+            "규정·매뉴얼·복지 문서 RAG와 번역·요약 기능 지원",
+          ],
+        },
+      ],
     },
     {
-      "title": "데이터 플랫폼 운영",
-      "subtitle": "데이터 파이프라인을 운영하고 쿼리 성능을 개선했으며 실시간 서비스의 운영을 검증했습니다.",
-      "role": "데이터 엔지니어",
-      "org": "삼성증권"
+      title: "데이터 플랫폼 운영",
+      subtitle: "삼성증권 사내 데이터를 받치는 파이프라인과 분석 플랫폼",
+      role: "데이터 엔지니어",
+      org: "삼성증권",
+      summary: "분석가와 사내 LLM 서비스가 의존하는 배치 파이프라인과 분석 플랫폼을 운영하고, 실시간 서비스를 오픈 전에 검증했습니다.",
+      problem: "분석가와 서비스는 데이터가 제때 들어오고 쿼리가 빠르게 도는 것에 의존했습니다.",
+      approach: "파이프라인을 매일 관리하고, 느린 쿼리를 튜닝하고, 분석 환경을 표준화했습니다.",
+      metrics: [{ label: "금융 용어 사전 적용 후 형태소 분석 정확도 (인턴 과제)" }],
+      sections: [
+        {
+          heading: "한 일",
+          bullets: [
+            "DW→Hadoop 배치 파이프라인 운영과 일일 모니터링",
+            "Hive/Impala 파티션 튜닝으로 쿼리 속도 개선, 자원 사용 절감",
+            "Cloudera CDSW·NiFi·Kafka 관리, Docker 이미지로 분석 환경 표준화",
+            "실시간 거래 상위 종목 랭킹 서비스 운영 검증",
+            "인턴 때 DB 이상 리포트 자동화, 형태소 분석용 금융 용어 사전 구축",
+          ],
+        },
+      ],
     },
   ],
 
@@ -1007,14 +1436,14 @@ const ko = {
     },
     home: {
       intro: "안녕하세요, <a href=\"experience.html\">삼성금융 AI센터</a>의 AI 엔지니어 문예진입니다. 금융 업무의 요구를 데이터와 AI 구현·평가로 연결합니다.",
-      sub: "AI 플랫폼 PoC 공동 리드 · <a href=\"experience.html\">삼성증권</a>에서 파견 근무 중",
+      sub: "금융 4개 관계사의 AI 플랫폼 구축·평가 · <a href=\"experience.html\">삼성증권</a>에서 파견 근무 중",
       photoAlt: "문예진 사진",
       workTitle: "대표 작업",
       readCase: "자세히 보기",
       allProjects: "프로젝트 전체 보기",
       alsoTitle: "글쓰기 · 강의 · 커뮤니티",
       alsoLede: "만드는 일 말고 하는 일들.",
-      now: "현재", nowV: "AI 엔지니어 · PoC 공동 리드, 삼성금융 AI센터",
+      now: "현재", nowV: "AI 엔지니어, 삼성금융 AI센터",
     },
     about: {
       eyebrow: "소개",
@@ -1026,7 +1455,7 @@ const ko = {
       photoAlt: "문예진 사진",
       caption: "문예진 · Jin Y. Moon · 서울",
       how: "일하는 방식", howH: "자꾸 돌아가게 되는 세 가지.",
-      skills: "스킬", skillsH: "튜토리얼이 아니라 실제 운영에서 쓰는 도구들.",
+      skills: "스킬", skillsH: "실무와 사이드 프로젝트에서 쓰는 도구들.",
       education: "학력",
       certifications: "자격증",
       leadership: "리더십",
