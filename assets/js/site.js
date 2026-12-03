@@ -148,7 +148,7 @@
       </div>`,
     image: (p) => `<div class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-controls"><i></i><i></i><i></i></span><span class="shot-title">${esc(p.title)}</span></div><img src="${p.image.src}" alt="${esc(p.image.alt)}" loading="lazy"/></div>`,
   };
-  const visual = (p) => p.id === "atechflow" ? `<div class="private-preview"><strong>A.TechFlow</strong><span>AI · Writing · #10–#13</span></div>` : (MOCKS[p.visual] ? MOCKS[p.visual](p) : "");
+  const visual = (p) => p.id === "atechflow" ? `<div class="private-preview"><strong>A.TechFlow</strong><span>AI · Writing · #10–#14</span></div>` : (MOCKS[p.visual] ? MOCKS[p.visual](p) : "");
 
   const tags = (p) =>
     `${p.ongoing ? `<span class="pill live">${U.chrome.ongoing}</span>` : ""}<span class="pill">${p.category === "work" ? U.chrome.work : U.chrome.side}</span>${p.roleTag ? `<span class="pill role">${esc(p.roleTag)}</span>` : ""}<span class="pill">${p.period}</span>`;

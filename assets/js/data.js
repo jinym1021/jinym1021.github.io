@@ -198,6 +198,7 @@ const en = {
     name: "A.TechFlow",
     blurb: "Internal monthly AI technology newsletter, made by a team of three. I’ve co-planned, edited and written it since #10.",
     issues: [
+      { no: "#14", date: "2026.10", title: "When handing work to AI gets easy, what changes?", summary: "Personal AI agents now carry tasks through to orders and contract changes - what that means for the people who delegate and the companies that receive their agents' requests." },
       { no: "#13", date: "2026.09", title: "How far has AI come, and what can we call intelligence?", summary: "After the AGI claims: how the bar for intelligence is shifting, and what organisations should prepare for." },
       { no: "#12", date: "2026.08", title: "Loop engineering and graph engineering", summary: "Two ways to hand AI a whole task instead of steering it turn by turn - and when to use which." },
       { no: "#11", date: "2026.07", title: "Has development really got faster with AI?", summary: "Why coding sped up but delivery didn’t, and how AI-DLC (process) and BMAD (roles) close the gap." },
@@ -986,6 +987,7 @@ const ko = {
   writing: {
     blurb: "사내 월간 AI 기술 뉴스레터. 3명이 함께 만들며, 저는 10호부터 기획·편집·집필에 참여하고 있습니다.",
     issues: [
+      { title: "AI에게 일을 맡기기 쉬워지면 무엇이 달라질까", summary: "내 일을 이어받는 개인 AI 에이전트, 맡기는 사람과 그 요청을 받는 기업에 생기는 변화." },
       { title: "AI는 어디까지 왔고, 무엇을 지능이라 부를 수 있을까", summary: "AGI 선언 이후 지능의 기준은 어떻게 바뀌고 있고, 조직은 무엇을 준비해야 하는가." },
       { title: "루프 엔지니어링과 그래프 엔지니어링", summary: "AI와 일일이 대화하지 않고 일을 끝까지 맡기는 두 가지 설계 방식, 그리고 언제 무엇을 고를지." },
       { title: "AI 시대의 개발, 정말 빨라졌다고 할 수 있을까?", summary: "코딩은 빨라졌는데 개발은 제자리인 이유와, 이를 절차로 푸는 AI-DLC·역할로 푸는 BMAD." },
