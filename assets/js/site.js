@@ -346,7 +346,7 @@
       }
       document.title = `${p.title} - ${lang === "ko" ? "문예진" : P.name}`;
       if (p.id === "atechflow") {
-        root.innerHTML = `<section class="page-head wrap"><p class="kicker">Writing · 2026.06–</p><h1 class="page-title">A.TechFlow</h1><p class="lede">${esc(S.writing.blurb)}</p></section><section class="wrap section"><div class="list">${S.writing.issues.map(w=>listItem(`<a href="techflow.html?no=${tfNo(w)}">${esc(w.no)} ${esc(w.title)}</a>`,esc(w.summary),esc(w.date))).join("")}</div></section>`;
+        root.innerHTML = `<section class="page-head wrap"><p class="kicker">Writing · 2026.06–</p><h1 class="page-title">A.TechFlow</h1><p class="lede">${esc(S.writing.blurb)}</p></section><section class="wrap section"><div class="list">${S.writing.issues.map(w=>listItem(`<a href="techflow.html?no=${tfNo(w)}">${esc(w.no)} ${esc(w.title)}</a>`,`${esc(w.summary)}${w.detail ? `<p class="tf-detail">${esc(w.detail)}</p>` : ""}`,esc(w.date))).join("")}</div></section>`;
         return;
       }
       if (p.category === "work" && !p.summary) {
