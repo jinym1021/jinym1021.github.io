@@ -349,7 +349,7 @@
         root.innerHTML = `<section class="page-head wrap"><p class="kicker">Writing · 2026.06–</p><h1 class="page-title">A.TechFlow</h1><p class="lede">${esc(S.writing.blurb)}</p></section><section class="wrap section"><div class="list">${S.writing.issues.map(w=>listItem(`<a href="techflow.html?no=${tfNo(w)}">${esc(w.no)} ${esc(w.title)}</a>`,esc(w.summary),esc(w.date))).join("")}</div></section>`;
         return;
       }
-      if (p.category === "work") {
+      if (p.category === "work" && !p.summary) {
         root.innerHTML = `<section class="page-head wrap"><p><a href="projects.html">← ${T.crumbs}</a></p><p class="kicker">${esc(p.org)} · ${esc(p.period)}</p><h1 class="page-title">${esc(p.title)}</h1><p class="muted">${esc(p.role)}</p><p class="lede">${esc(p.subtitle)}</p></section>`;
         if (p.id !== "fabrix-poc") return;
         privateGate(root,p.title,async () => {
