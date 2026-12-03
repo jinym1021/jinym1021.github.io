@@ -282,6 +282,8 @@ const en = {
       title: "FabriX 1.7.1 Hands-on Evaluation",
       subtitle: "Tested FabriX 1.7.1, Samsung SDS's enterprise generative AI platform, on the financial internal network and compared its capabilities with GenOS.",
       role: "Hands-on testing and GenOS comparison",
+      deck: "Assessing practical use within the financial internal business network",
+      preview: "assets/img/fabrix-preview",
     },
     {
       id: "m365-adoption",
@@ -1055,6 +1057,7 @@ const ko = {
       title: "FabriX 1.7.1 실사용 검증",
       subtitle: "금융 내부망에서 삼성SDS의 기업용 생성형 AI 플랫폼 FabriX 1.7.1을 직접 테스트하고 GenOS와 기능 범위를 비교했습니다.",
       role: "실사용 테스트 및 GenOS 비교",
+      deck: "금융사 내부 업무망에서의 실제 활용 범위 검토",
       org: "삼성금융 AI센터",
     },
     {
